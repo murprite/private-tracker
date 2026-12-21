@@ -1,0 +1,265 @@
+.page-heading,
+.layout-toggle,
+.calendar-footer,
+.month-facts,
+.month-metrics button span,
+.selection-summary,
+.chart-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-heading,
+.calendar-footer,
+.month-facts {
+  justify-content: space-between;
+}
+.page-heading {
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.page-heading h1 {
+  margin: 0;
+}
+.layout-toggle,
+.calendar-footer button,
+.chart-mode button {
+  font-weight: 650;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  border-radius: 9px;
+}
+.layout-toggle {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.layout-toggle:hover,
+.calendar-footer button:hover:not(:disabled),
+.chart-mode button:hover {
+  color: var(--primary);
+  background: var(--accent);
+}
+.layout-toggle[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.edit-hint {
+  margin-bottom: 26px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.dashboard > .module-slot:nth-child(3) {
+  grid-column: 1/-1;
+}
+.dashboard .overview .notebook {
+  margin: 12px 0 0;
+}
+.dashboard .calendar {
+  width: 100%;
+}
+.days button {
+  position: relative;
+  user-select: none;
+  min-height: 30px;
+}
+.days button:hover:not([aria-pressed="true"]) {
+  background: var(--accent);
+}
+.days button[aria-current]:not([aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 1px var(--primary);
+  color: var(--primary);
+}
+.days button[data-recorded="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.calendar-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.calendar-footer button {
+  padding: 7px 10px;
+}
+.calendar-footer button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--primary);
+}
+.calendar-footer button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.month-stats {
+  container-type: inline-size;
+}
+.month-stats h2 {
+  font-size: 19px;
+}
+.chart-mode {
+  padding: 3px;
+  gap: 2px;
+  background: var(--muted);
+  border-radius: 11px;
+}
+.chart-mode button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+}
+.chart-mode button[aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 1px 3px #0001;
+}
+.month-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+.month-metrics button {
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.month-metrics button[aria-pressed="true"] {
+  border-color: var(--metric);
+  background: color-mix(in srgb, var(--metric) 8%, transparent);
+}
+.month-metrics button:hover {
+  border-color: var(--metric);
+}
+.month-metrics button span,
+.month-facts,
+.selection-summary {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.month-metrics i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--metric);
+}
+.month-metrics strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 3px;
+}
+.month-facts,
+.selection-summary {
+  flex-wrap: wrap;
+}
+.month-stats .plot {
+  height: 160px;
+  margin: 22px 0 34px;
+}
+.plot-area .curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  stroke: var(--metric);
+  stroke-width: 2.5;
+  fill: none;
+  z-index: 1;
+}
+.plot-area[data-curve="true"] button span {
+  width: 0;
+  min-height: 0;
+}
+.plot-area[data-curve="true"] button span::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--metric);
+  transform: translate(-50%, -50%);
+  position: relative;
+  z-index: 1;
+}
+.plot-area[data-curve="true"] button[aria-pressed="true"] span::before {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 5px var(--metric);
+}
+.monthly-plot button {
+  min-width: 0;
+}
+.monthly-plot button span {
+  width: 68%;
+  border-radius: 5px 5px 0 0;
+}
+.monthly-plot[data-curve="false"] button[aria-pressed="false"] span {
+  opacity: 0.6;
+}
+.monthly-plot button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--metric) 13%, transparent);
+  box-shadow: inset 0 -3px var(--metric);
+}
+.monthly-plot small {
+  position: absolute;
+  top: calc(100% + 6px);
+  font-size: 12px;
+}
+.plot-empty {
+  pointer-events: none;
+  text-align: center;
+}
+.selection-summary {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.selection-summary strong {
+  color: var(--foreground);
+}
+.selection-summary span {
+  flex-basis: 100%;
+}
+@container (max-width:540px) {
+  .month-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .month-metrics button {
+    padding: 8px;
+  }
+  .month-metrics strong {
+    font-size: 17px;
+  }
+  .month-stats .plot {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .monthly-plot small {
+    font-size: 10px;
+  }
+  .monthly-plot button:nth-last-of-type(7) small {
+    display: none;
+  }
+}
+@media (max-width: 62rem) {
+  .dashboard > .module-slot:nth-child(3) {
+    max-width: 100%;
+  }
+}
+@media (max-width: 26rem) {
+  .layout-toggle {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .page-heading h1 {
+    font-size: 21px;
+  }
+}

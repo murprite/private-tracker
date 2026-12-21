@@ -1,0 +1,12 @@
+[package]
+name = "infrastructure"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+domain = { path = "../../crates/domain" }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+thiserror = "2"
+serde_json = "1"
+application = { path = "../application" }

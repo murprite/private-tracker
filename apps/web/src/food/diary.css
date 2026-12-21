@@ -1,0 +1,271 @@
+.diary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-areas: "summary records" "chart records";
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.diary-grid .panel {
+  min-width: 0;
+}
+.diary-grid > .module-slot:nth-child(1) {
+  grid-area: summary;
+}
+.diary-grid > .module-slot:nth-child(2) {
+  grid-area: records;
+}
+.diary-grid > .module-slot:nth-child(3) {
+  grid-area: chart;
+}
+.module-title,
+.bar-caption,
+.bar-caption span,
+.record-macros span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.module-title,
+.bar-caption {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.diary-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--foreground);
+}
+.diary-summary h2 {
+  margin-bottom: 20px;
+}
+.bar-caption {
+  font-size: 14px;
+  font-weight: 650;
+  row-gap: 2px;
+}
+.bar-caption span:last-child {
+  gap: 4px;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.bar-caption strong {
+  font-weight: 750;
+  color: var(--foreground);
+}
+.bar-caption i,
+.record-macros i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--metric);
+}
+.diary-bars progress,
+.empty-track {
+  display: block;
+  width: 100%;
+  height: 9px;
+  border: none;
+  appearance: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--muted);
+  margin-top: 8px;
+}
+.diary-bars progress::-webkit-progress-bar {
+  background: var(--muted);
+}
+.diary-bars progress::-webkit-progress-value {
+  background: var(--metric);
+}
+.diary-bars progress::-moz-progress-bar {
+  background: var(--metric);
+}
+.diary-bars small {
+  color: var(--danger);
+  display: block;
+  margin-top: 4px;
+}
+.diary-records .module-title {
+  margin-bottom: 8px;
+}
+.diary-records .food-row {
+  padding-block: 18px;
+}
+.diary-records .record-macros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.record-macros span {
+  gap: 5px;
+}
+.record-macros i {
+  width: 6px;
+  height: 6px;
+}
+.no-records {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 200px;
+  color: var(--muted-foreground);
+}
+.food .consumption select {
+  width: auto;
+  font-size: 14px;
+  padding: 6px 10px;
+  min-height: 38px;
+}
+.plot-caption {
+  font-size: 13px;
+  margin: 12px 0 16px;
+  color: var(--muted-foreground);
+}
+.plot {
+  display: flex;
+  gap: 10px;
+  height: 134px;
+  margin-bottom: 26px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.axis,
+.ticks {
+  display: flex;
+  justify-content: space-between;
+}
+.axis {
+  flex-direction: column;
+  text-align: right;
+  margin-block: -8px;
+}
+.plot-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  flex: 1;
+  border-block: 1px solid var(--border);
+}
+.plot-area::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px dashed var(--border);
+}
+.plot-area button {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.plot-area button span {
+  width: 78%;
+  background: var(--metric);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+}
+.plot-area button:is(:hover, [aria-pressed="true"]) {
+  background: var(--muted);
+}
+.ticks {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+}
+.plot-empty {
+  position: absolute;
+  place-self: center;
+  background: var(--card);
+  padding: 4px 10px;
+  font-size: 14px;
+}
+.diary-placeholder,
+.empty-track {
+  background: var(--muted);
+  border-radius: 8px;
+}
+.bar-caption .diary-placeholder {
+  width: 90px;
+  height: 18px;
+}
+.catalog-placeholder {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.catalog-placeholder .diary-placeholder {
+  height: 60px;
+}
+.plot-loader {
+  height: 188px;
+  margin-block: 16px 26px;
+}
+.diary dialog {
+  scrollbar-gutter: stable;
+  max-height: 90svh;
+  isolation: isolate;
+}
+@media (max-width: 66rem) {
+  .diary-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "summary" "records" "chart";
+    grid-template-rows: auto;
+  }
+  .no-records {
+    min-height: 120px;
+  }
+}
+@media (max-width: 25rem) {
+  .diary-records .module-title button {
+    padding-inline: 10px;
+  }
+  .diary-bars {
+    gap: 15px;
+  }
+  .bar-caption {
+    font-size: 13px;
+  }
+}
+.diary-date {
+  position: relative;
+  user-select: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.diary-date > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.diary-date > span svg {
+  color: var(--muted-foreground);
+}
+.food .diary-date input[type="date"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.diary-date input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+.diary-date:has(input:focus-visible) {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}

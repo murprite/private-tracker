@@ -1,0 +1,13 @@
+services:
+  tracker:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      RUST_LOG: ${RUST_LOG:-info}
+    volumes:
+      - tracker-data:/data
+
+volumes:
+  tracker-data:

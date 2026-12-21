@@ -1,0 +1,111 @@
+.module-slot {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius);
+}
+.module-grip {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -30%);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 28px;
+  touch-action: none;
+  user-select: none;
+  color: var(--muted-foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: grab;
+}
+[data-editing="true"] > .module-slot {
+  outline: 1px dashed var(--primary);
+  outline-offset: 3px;
+}
+.module-grip:hover,
+.module-grip[aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--accent);
+}
+.module-grip:active {
+  cursor: grabbing;
+}
+[data-editing="true"] > .module-slot[data-selected="true"] {
+  outline: 2px dashed var(--primary);
+  outline-offset: 2px;
+}
+[data-editing="true"] > .module-slot[data-target="true"] {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.drag-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  width: max-content;
+  padding: 8px 14px;
+  transform: translateX(-35%);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.settings-board {
+  display: grid;
+  gap: 24px;
+}
+.motion-option {
+  border-top: 1px solid var(--border);
+  width: 100%;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.motion-option input {
+  appearance: none;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 24px;
+  background: var(--muted-foreground);
+  cursor: pointer;
+}
+.motion-option input::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  transition: transform 0.15s ease;
+}
+.motion-option input:checked {
+  background: var(--primary);
+}
+.motion-option input:checked::before {
+  transform: translateX(20px);
+}
+@media (hover: none), (pointer: coarse) {
+  .module-grip {
+    opacity: 1;
+    width: 46px;
+    height: 30px;
+  }
+}
+:root[data-animations="off"] *,
+:root[data-animations="off"] *::before,
+:root[data-animations="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}

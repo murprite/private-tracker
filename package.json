@@ -1,0 +1,14 @@
+{
+  "name": "calories-tracker",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "dev": "pnpm --dir apps/web run dev",
+    "lint": "pnpm --dir apps/web run lint",
+    "typecheck": "pnpm --dir apps/web run typecheck",
+    "test": "pnpm --dir apps/web run test",
+    "build": "pnpm --dir apps/web run build",
+    "format": "pnpm --dir apps/web run format",
+    "format:check": "pnpm --dir apps/web run format:check"
+  }
+}
