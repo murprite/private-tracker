@@ -3,6 +3,7 @@ import { Editing } from "@/components/ModuleBoard"
 import { ModuleBoard } from "@/components/ModuleBoard"
 import { AnimationSetting } from "@/components/AnimationSetting"
 import { Diary } from "@/food/Diary"
+import { TelegramSetting } from "@/components/TelegramSetting"
 import { Preferences } from "@/food/Preferences"
 import { Catalog } from "@/food/Catalog"
 import { Link, NavLink, Route, Routes, Navigate } from "react-router"
@@ -80,6 +81,11 @@ const pages = [
             ),
           },
           { id: "nutrition", title: "Питание", content: <Preferences /> },
+          {
+            id: "telegram",
+            title: "Telegram-бот",
+            content: <TelegramSetting />,
+          },
         ]}
       />
     ),

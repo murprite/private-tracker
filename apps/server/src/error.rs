@@ -9,6 +9,8 @@ use serde::Serialize;
 pub enum ApiError {
     #[error("Invalid input")]
     Invalid,
+    #[error("Telegram unavailable")]
+    Telegram,
     #[error("Duplicate product code")]
     Duplicate,
     #[error("Route not found")]
@@ -30,6 +32,7 @@ struct ErrorBody {
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         let (status, code) = match &self {
+            Self::Telegram => (StatusCode::BAD_GATEWAY, "telegram_unavailable"),
             Self::Invalid => (StatusCode::BAD_REQUEST, "invalid_input"),
             Self::Duplicate => (StatusCode::CONFLICT, "duplicate_code"),
             Self::Missing => (StatusCode::NOT_FOUND, "not_found"),

@@ -1,9 +1,11 @@
 mod diary;
+mod telegram;
 use sqlx::{
     SqlitePool,
     sqlite::{SqliteConnectOptions, SqlitePoolOptions},
 };
 use std::{path::Path, time::Duration};
+pub use telegram::{Bot, BotResult};
 
 #[derive(Debug, thiserror::Error)]
 pub enum StorageError {

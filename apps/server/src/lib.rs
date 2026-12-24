@@ -1,5 +1,6 @@
 mod diary;
 mod error;
+pub mod telegram;
 
 use axum::{
     Json, Router,
@@ -23,6 +24,7 @@ const MAX_BODY_BYTES: usize = 1024 * 1024;
 
 pub fn router(db: Database, assets: Option<PathBuf>, origin: Option<HeaderValue>) -> Router {
     let mut app = diary::routes()
+        .merge(telegram::routes())
         .route(
             "/api/v1/health",
             get(|| async { Json(Status { status: "ok" }) }),

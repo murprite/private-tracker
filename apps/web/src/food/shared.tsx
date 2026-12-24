@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { food } from "@/services/food"
 import {
   format,
+  localDay,
   excess,
   keys,
   metrics,
@@ -19,7 +20,11 @@ export function useSettings() {
   return useQuery({ queryKey: ["settings"], queryFn: food.settings })
 }
 export function useDay(date: string) {
-  return useQuery({ queryKey: ["day", date], queryFn: () => food.day(date) })
+  return useQuery({
+    queryKey: ["day", date],
+    queryFn: () => food.day(date),
+    refetchInterval: date === localDay() ? 10000 : false,
+  })
 }
 
 export function Modal({

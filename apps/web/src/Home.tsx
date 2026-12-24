@@ -24,6 +24,7 @@ export function Home() {
   const stats = useQuery({
     queryKey: ["month", month],
     queryFn: () => food.month(month),
+    refetchInterval: month === today.slice(0, 7) ? 10000 : false,
   })
   const settings = useSettings()
   const { count, total } = summarize(stats.data ?? {}, selected)

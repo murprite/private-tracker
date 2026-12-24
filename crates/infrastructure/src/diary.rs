@@ -133,17 +133,26 @@ impl Database {
 
     /// Read limits and the current day under the same write lock as the update.
     pub async fn save_entry(&self, day: &str, mut change: Change) -> Result<Option<Warning>> {
+        let mut tx = self.0.begin_with("BEGIN IMMEDIATE").await?;
+        let warning = Self::write_entry(&mut tx, day, &mut change).await?;
+        tx.commit().await?;
+        Ok(warning)
+    }
+
+    pub(super) async fn write_entry(
+        tx: &mut SqliteConnection,
+        day: &str,
+        change: &mut Change,
+    ) -> Result<Option<Warning>> {
         // Keep historical nutrition, but always show the current catalog image.
         change.entry.product.preview = None;
         let entry = &change.entry;
         if !entry.valid() {
             return Err(StorageError::Invalid);
         }
-        let mut tx = self.0.begin_with("BEGIN IMMEDIATE").await?;
-        let current = entries(&mut tx, day).await?;
-        let limits = settings(&mut tx).await?.limits;
-        if let Some(warning) = application::pending_warning(&current, &change, limits) {
-            tx.rollback().await?;
+        let current = entries(tx, day).await?;
+        let limits = settings(tx).await?.limits;
+        if let Some(warning) = application::pending_warning(&current, change, limits) {
             return Ok(Some(warning));
         }
         let snapshot = serde_json::to_string(entry)?;
@@ -152,17 +161,16 @@ impl Database {
                 .bind(snapshot)
                 .bind(id)
                 .bind(day)
-                .execute(&mut *tx)
+                .execute(tx)
                 .await?;
             require_row(result.rows_affected())?;
         } else {
             sqlx::query("INSERT INTO diary(day,snapshot) VALUES(?,?)")
                 .bind(day)
                 .bind(snapshot)
-                .execute(&mut *tx)
+                .execute(tx)
                 .await?;
         }
-        tx.commit().await?;
         Ok(None)
     }
 

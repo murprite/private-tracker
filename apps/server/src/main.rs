@@ -17,9 +17,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = server::router(db.clone(), config.assets, config.origin);
     let listener = TcpListener::bind(config.address).await?;
     tracing::info!(address=%listener.local_addr()?, "Listening");
+    let worker = tokio::spawn(server::telegram::run(db.clone()));
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown())
         .await?;
+    worker.abort();
     db.close().await;
     Ok(())
 }

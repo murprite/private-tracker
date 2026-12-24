@@ -33,6 +33,10 @@ async function request<T>(
     body: JSON.stringify(body),
     cache: "no-store",
   })
+  if (path === "telegram" && response.status === 400)
+    throw new Error("Проверьте токен от @BotFather.")
+  if (response.status === 502)
+    throw new Error("Сервер не смог связаться с Telegram.")
   if (response.status === 409)
     throw new Error("Этот код уже есть в каталоге. Найдите товар по коду.")
   if (response.status === 400) throw new Error("Проверьте значения полей.")
@@ -50,4 +54,17 @@ export const food: FoodApi = {
   saveEntry: (date, entry, confirmed) =>
     request("diary/" + date, "POST", { entry, confirmed }),
   remove: (date, id) => request("diary/" + date + "/" + id, "DELETE"),
+}
+
+interface TelegramStatus {
+  username: string | null
+  pairing: string | null
+  issue: string | null
+}
+export const telegram = {
+  status: () => request<TelegramStatus>("telegram"),
+  configure: (token: string | null) =>
+    token === null
+      ? request<TelegramStatus>("telegram", "DELETE")
+      : request<TelegramStatus>("telegram", "PUT", { token }),
 }
